@@ -1,5 +1,55 @@
 body {
     height: 100%;
+    margin: 0;
+    padding: 24px 28px 40px;
+    background: #fbfbfa;
+    color: #1d2330;
+    font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 /* YOUR CSS CODE GOES HERE */
+header h1 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 600; }
+.muted { margin: 0; color: #667085; }
+.small { font-size: 0.85rem; }
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 28px;
+    margin-top: 18px;
+    align-items: start;
+}
+#plot svg, #star svg { display: block; width: 100%; height: auto; }
+svg text { fill: #1d2330; font-family: inherit; font-size: 12.5px; }
+
+/* detail panel */
+#detail {
+    position: sticky; top: 16px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid #e3e6ec;
+    border-radius: 6px;
+}
+#detail h2 { margin: 0; font-size: 1.1rem; }
+#d-table { width: 100%; margin: 12px 0 8px; border-collapse: collapse; }
+#d-table td { padding: 5px 0; border-bottom: 1px solid #e3e6ec; }
+#d-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* scatterplot */
+.grid line { stroke: #e3e6ec; }
+.grid path { display: none; }
+.dot { cursor: pointer; fill-opacity: 0.7; stroke: #fff; stroke-width: 0.8; }
+.dot:hover { stroke: #1d2330; }
+.dot.selected { fill-opacity: 0.95; stroke: #1d2330; stroke-width: 2.5; }
+.legend-item { cursor: pointer; }
+.legend-item.off { opacity: 0.3; }
+
+/* starplot */
+.ring, .spoke { fill: none; stroke: #d5d9e1; }
+.avg { fill: none; stroke: #667085; stroke-dasharray: 4 3; }
+.star-shape { fill-opacity: 0.45; stroke-width: 2; }
+
+@media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    #detail { position: static; }
+}

@@ -2,23 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DataVis - Assignment 2</title>
-    
-    Instead of this blank page, your beautiful visualizations should appear here :)
-    
+
     <!-- Loading d3js version 5-->
     <script src="d3.v5.min.js"></script>
-  
-    
+
     <!-- Loading style.css; use if needed -->
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
 <!-- YOUR SOLUTION GOES HERE-->
+<header>
+    <h1>Cars: horsepower vs. fuel economy</h1>
+    <p>One dot per car model. Click a dot to inspect it, click a legend entry to hide or show a car type.</p>
+</header>
 
+<main>
+    <section id="plot"></section>
+
+    <aside id="detail">
+        <h2 id="d-name">No car selected</h2>
+        <p id="d-type" class="muted">Click a dot in the scatterplot.</p>
+        <table id="d-table"></table>
+        <div id="star"></div>
+        <p class="muted small">Starplot: each axis is scaled from the lowest (centre) to the highest value in the data set. The dashed shape is the average car.</p>
+    </aside>
+</main>
+
+<p id="note" class="muted small"></p>
 
 <!-- loading the main javascript file; implement logic there -->
 <script src="main.js"></script>

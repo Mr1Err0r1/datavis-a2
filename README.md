@@ -57,7 +57,5 @@ You should then be able to see your website at [http://localhost:8000](http://lo
 - Data set: `cars.csv` from the course repository.
 
 ## AI tools
-
-Claude (Anthropic) was used to write the first version of the code, to find the errors in `cars.csv` and to draft the scatterplot-matrix sketch, README and answer text.
-
-Experience: TODO – add your own impressions here (what worked well, what you had to correct or check yourself).
+Tools used:
+Experience:

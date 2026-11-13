@@ -1,0 +1,100 @@
+DataVis Course Work - Assignment 2: Multivariate Visualizations
+Author: Alexander (Mr1Err0r1), individual work
+
+Repository:  https://github.com/Mr1Err0r1/datavis-a2
+Live page:   https://mr1err0r1.github.io/datavis-a2/
+
+=====================================================================
+PART 1 - INTERACTIVE SCATTERPLOT
+=====================================================================
+
+Encoding (4 attributes):
+- x position:  Horsepower (quantitative)
+- y position:  City miles per gallon (quantitative)
+- colour hue:  Type, 5 classes (nominal)
+- size (area): Retail price (quantitative, square-root scale so that area ~ price)
+
+Why this choice: position is the most accurate visual variable, so the two
+attributes I want to compare directly (power vs. consumption) get the axes.
+Hue is good for a few unordered categories (car types), and size works for a
+rough ordering of prices, which is enough because the exact value is shown on
+selection.
+
+Visual analysis:
+- Strong negative, non-linear relation between horsepower and city MPG
+  (r = -0.67 linear, r = -0.81 on log-log values). MPG drops steeply up to
+  about 150-200 HP and then flattens out around 15-20 MPG.
+- Horsepower and price are strongly positively correlated (r = 0.84): the dots
+  get bigger towards the right.
+- Sports cars (orange) sit at the high-HP end with the biggest dots; their mean
+  price is about $54k versus $28-35k for the other types. SUVs have the lowest
+  mean city MPG (about 16), sedans and wagons the highest (about 21-22).
+- Outliers: the hybrids Honda Insight (73 HP, 60 MPG), Toyota Prius (110 HP,
+  59 MPG) and Honda Civic Hybrid (46 MPG) lie far above the trend. On the other
+  end the Porsche 911 GT2 ($192,465) and the 493 HP Mercedes models are extreme
+  in price and power.
+- The data set contains errors (city MPG 1000, highway MPG -1100, 0 or 9
+  cylinders, engine size 0, ...). They are listed in the README and treated as
+  missing values in the plot.
+- Weakness: around 150-300 HP the dots overlap heavily; opacity helps, the
+  legend filter (click a type) makes single groups readable.
+
+=====================================================================
+PART 2 - LECTURE RECAP: SCATTERPLOT MATRIX
+=====================================================================
+
+1) Main principle
+A scatterplot matrix (SPLOM) shows all pairwise relations of n attributes at
+once. It is an n x n grid: each row and each column belongs to one attribute.
+The cell in row i and column j is a scatterplot with attribute j on the x-axis
+and attribute i on the y-axis. The cells share axes along rows and columns, so
+the axes only have to be labelled once. The diagonal would compare an
+attribute with itself, so it is used to show the attribute name (or a
+histogram). The matrix is symmetric: cell (i,j) shows the same points as cell
+(j,i) with swapped axes, so often only one triangle is drawn. A colour or
+selection (brushing and linking) can mark the same data items in all cells.
+
+2) Number of scatterplots for n attributes
+- Unique scatterplots: n * (n - 1) / 2   (e.g. n = 4 -> 6, n = 13 -> 78)
+- If both triangles are drawn: n * (n - 1) plots (n = 4 -> 12), and the full
+  grid has n^2 cells including the n diagonal cells.
+
+3) Sketch for the cars data set with 3 selected cars
+See scatterplot_matrix_sketch.png. It uses four attributes (horsepower, city
+MPG, retail price, engine size) and highlights three cars in all plots:
+  - Honda Insight 2dr (gas/electric): 73 HP, 60 MPG, $19,110, 2.0 l
+  - Toyota Camry LE 4dr:              157 HP, 24 MPG, $19,560, 2.4 l
+  - Porsche 911 GT2 2dr:              477 HP, 17 MPG, $192,465, 3.6 l
+All other cars are grey. The sketch is drawn as upper triangle plus diagonal.
+The highlighted cars show the trade-off immediately: the Insight is bottom-right
+in HP vs. MPG (low power, high economy), the Porsche is at the opposite end and
+an outlier in price, the Camry sits in the dense middle.
+
+4) Advantages and disadvantages
+Advantages
+- Shows all pairwise relations at a glance, so correlations (positive,
+  negative, non-linear), clusters and outliers can be found without choosing
+  attribute pairs in advance.
+- Simple, well known idea; every cell is an ordinary scatterplot.
+- Works well with colour (class labels) and with brushing and linking: a
+  selected car is highlighted in every cell, so one item can be followed
+  through all attribute pairs.
+- Shared axes make the layout compact and easy to compare.
+Disadvantages
+- Grows quadratically: with n = 13 there are 78 unique plots, the cells become
+  tiny and the matrix is hard to read beyond roughly 10 attributes.
+- Only pairwise relations are visible; patterns involving three or more
+  attributes at once stay hidden.
+- Each cell is small, so with ~390 points overplotting is strong and it is
+  hard to see exact values.
+- Redundancy: the symmetric half repeats the same information.
+- Binary or categorical attributes (AWD, RWD, Cyl, Type) produce stripes of
+  dots that are hard to interpret in a scatterplot.
+- Following one item across different cells needs highlighting, and the order
+  of the attributes influences which patterns are noticed.
+
+=====================================================================
+AI TOOLS
+=====================================================================
+Tools used:
+Experience: 

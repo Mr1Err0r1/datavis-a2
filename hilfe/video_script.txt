@@ -1,0 +1,17 @@
+VIDEO SCRIPT (~60 seconds, ~140 words) - explain the visual variables
+Record the screen with the page open (OBS, or Win+G on Windows), 1080p, export as MP4 / H.264, under 50 MB.
+
+[0:00-0:10] Show the whole page.
+"This is my scatterplot of the cars data set. Every dot is one car model, and I encode four attributes at the same time."
+
+[0:10-0:25] Point at the axes.
+"Position is the most accurate visual variable, so the two attributes I want to compare directly get the axes: horsepower on the x-axis and city miles per gallon on the y-axis. You can see a clear negative, non-linear trend."
+
+[0:25-0:38] Point at the colours and legend; click a legend entry to hide a type.
+"Colour hue shows the car type: sedan, SUV, sports car, wagon, minivan. Hue works well for a few unordered categories. Clicking the legend hides or shows a type."
+
+[0:38-0:48] Point at the dot sizes and the size legend.
+"The size of a dot encodes the retail price. Area is less precise than position, but it is enough to see that expensive sports cars sit on the right."
+
+[0:48-0:60] Click a dot (e.g. the Porsche), then a hybrid.
+"Clicking a dot shows six attributes in a table and as a starplot. Outliers like the hybrids, with high MPG and low power, are easy to spot."
